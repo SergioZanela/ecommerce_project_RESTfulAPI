@@ -1,0 +1,54 @@
+{# Modified and fixed on 2026-02-20: Added password confirmation (password1/password2) and error display. #}
+{% extends "base.html" %}
+
+{% block title %}Register{% endblock %}
+
+{% block content %}
+  <h1>Register</h1>
+
+  <form method="post" novalidate>
+    {% csrf_token %}
+
+    {% if form.non_field_errors %}
+      <div class="form-errors">
+        {{ form.non_field_errors }}
+      </div>
+    {% endif %}
+
+    <div class="form-row">
+      {{ form.username.label_tag }}
+      {{ form.username }}
+      {{ form.username.errors }}
+    </div>
+
+    <div class="form-row">
+      {{ form.email.label_tag }}
+      {{ form.email }}
+      {{ form.email.errors }}
+    </div>
+
+    <div class="form-row">
+      {{ form.role.label_tag }}
+      {{ form.role }}
+      {{ form.role.errors }}
+    </div>
+
+    <div class="form-row">
+      {{ form.password1.label_tag }}
+      {{ form.password1 }}
+      {{ form.password1.errors }}
+    </div>
+
+    <div class="form-row">
+      {{ form.password2.label_tag }}
+      {{ form.password2 }}
+      {{ form.password2.errors }}
+    </div>
+
+    <button class="btn" type="submit">Create account</button>
+  </form>
+
+  <p style="margin-top:14px;">
+    Already have an account? <a href="{% url 'login' %}">Login</a>
+  </p>
+{% endblock %}
