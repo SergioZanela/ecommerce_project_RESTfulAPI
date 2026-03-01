@@ -1,3 +1,5 @@
+"""Views for displaying a buyer's order history."""
+
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import render
 
@@ -6,11 +8,7 @@ from .models import Order
 
 @login_required
 def my_orders(request):
-    """
-    Buyer: list their own orders (newest first).
-    Vendors can access but will only see orders where they are
-    the buyer (usually none).
-    """
+    """Display the logged-in user's orders, newest first."""
     orders = (
         Order.objects.filter(buyer=request.user)
         .order_by("-created_at")
