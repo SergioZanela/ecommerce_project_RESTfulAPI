@@ -1,3 +1,5 @@
+"""REST API views for products, stores, orders, and reviews."""
+
 from django.contrib.auth import get_user_model
 from rest_framework import generics
 from rest_framework.permissions import IsAuthenticated
