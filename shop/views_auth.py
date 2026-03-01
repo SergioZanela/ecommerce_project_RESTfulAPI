@@ -20,21 +20,13 @@ from .permissions import _get_role
 
 
 def home_view(request):
-    """
-    Display the application's home page.
-    """
+    """Display the application's home page."""
     role = _get_role(request.user) if request.user.is_authenticated else None
     return render(request, "shop/home.html", {"role": role})
 
 
 def register_view(request):
-    """
-    Register a new user as a vendor or buyer.
-
-    IMPORTANT:
-        Profile is created automatically by signals.py,
-        so here we only UPDATE the role.
-    """
+    """Register a new user and assign their selected profile role."""
     if request.method == "POST":
         form = RegisterForm(request.POST)
         if form.is_valid():
@@ -56,9 +48,7 @@ def register_view(request):
 
 
 def login_view(request):
-    """
-    Log a user in using username + password.
-    """
+    """Authenticate a user with username and password."""
     if request.method == "POST":
         username = request.POST.get("username", "").strip()
         password = request.POST.get("password", "")
@@ -76,9 +66,7 @@ def login_view(request):
 
 @login_required
 def logout_view(request):
-    """
-    Log the current user out and clear their session.
-    """
+    """Log out the current user and redirect to the home page."""
     logout(request)
     messages.info(request, "Logged out.")
     return redirect("home")
