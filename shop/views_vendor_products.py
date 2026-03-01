@@ -22,6 +22,7 @@ from .permissions import vendor_required
 
 @vendor_required
 def vendor_product_list(request, store_id: int):
+    """List products for a store owned by the logged-in vendor."""
     store = get_object_or_404(Store, id=store_id, owner=request.user)
     products = Product.objects.filter(store=store).order_by("-created_at")
     return render(
@@ -33,6 +34,7 @@ def vendor_product_list(request, store_id: int):
 
 @vendor_required
 def vendor_product_create(request, store_id: int):
+    """Create a new product for a store owned by the logged-in vendor."""
     store = get_object_or_404(Store, id=store_id, owner=request.user)
 
     if request.method == "POST":
@@ -55,6 +57,7 @@ def vendor_product_create(request, store_id: int):
 
 @vendor_required
 def vendor_product_edit(request, store_id: int, product_id: int):
+    """Update an existing product for a store owned by the vendor."""
     store = get_object_or_404(Store, id=store_id, owner=request.user)
     product = get_object_or_404(Product, id=product_id, store=store)
 
@@ -76,6 +79,7 @@ def vendor_product_edit(request, store_id: int, product_id: int):
 
 @vendor_required
 def vendor_product_delete(request, store_id: int, product_id: int):
+    """Delete a product from a store owned by the logged-in vendor."""
     store = get_object_or_404(Store, id=store_id, owner=request.user)
     product = get_object_or_404(Product, id=product_id, store=store)
 
