@@ -1,16 +1,7 @@
 """
 shop.models
 
-Database models for the eCommerce application.
-
-This module defines:
-- Profile: stores the user's role (vendor/buyer)
-- Store: vendor-owned store
-- Product: items sold in stores
-- Order / OrderItem: checkout records (used later for invoices +
-  verified reviews)
-- Review: product reviews with verified/unverified status
-- PasswordResetToken: expiring tokens for password reset emails
+Database models for profiles, stores, products, orders, and reviews.
 """
 
 from __future__ import annotations
