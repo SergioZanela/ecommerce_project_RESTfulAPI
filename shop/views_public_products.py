@@ -5,7 +5,7 @@
 shop.views_public_products
 
 Public product views:
-- public_product_detail: show a product + reviews
+- public_product_detail: show a product and its reviews
 - buyers can only review products they have purchased
 """
 
@@ -17,10 +17,7 @@ from .models import OrderItem, Product, Review
 
 
 def _buyer_has_purchased_product(user, product: Product) -> bool:
-    """Return True if the user has purchased the product.
-
-    A purchase exists when an OrderItem links the buyer to the product.
-    """
+    """Return True if the user has purchased the given product."""
     if not user.is_authenticated:
         return False
 
@@ -31,10 +28,7 @@ def _buyer_has_purchased_product(user, product: Product) -> bool:
 
 
 def public_product_detail(request, product_id: int):
-    """Display product details and handle review submission.
-
-    Only buyers who have purchased the product can submit reviews.
-    """
+    """Display product details and handle eligible review submissions."""
     product = get_object_or_404(Product, id=product_id, is_active=True)
 
     reviews = Review.objects.filter(
