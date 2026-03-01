@@ -6,7 +6,7 @@ import sys
 
 
 def main():
-    """Run administrative tasks."""
+    """Run administrative tasks for the Django project."""
     os.environ.setdefault(
         "DJANGO_SETTINGS_MODULE", "ecommerce_project.settings"
     )
