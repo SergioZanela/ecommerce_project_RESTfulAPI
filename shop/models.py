@@ -53,13 +53,6 @@ class Profile(models.Model):
         return f"{self.user.username} ({self.role})"
 
 
-"""
-This module contains:
-- Profile: Extends Django's User with a role (vendor or buyer)
-- Store: A vendor-owned store that contains products (added later)
-"""
-
-
 class Store(models.Model):
     """
     Represents a store owned by a vendor.
@@ -185,6 +178,7 @@ class OrderItem(models.Model):
     price_snapshot = models.DecimalField(max_digits=10, decimal_places=2)
 
     def __str__(self) -> str:
+        """Return a readable label for an order item."""
         return (
             f"OrderItem(order={self.order.pk}, "
             f"product={self.product.pk}, qty={self.quantity})"

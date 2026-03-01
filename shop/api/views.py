@@ -14,8 +14,10 @@ User = get_user_model()
 
 class VendorListAPIView(generics.ListAPIView):
     """
-    Buyers + vendors can retrieve the vendor list.
-    GET /api/vendors/
+    List all vendor users for authenticated users.
+
+    Endpoint:
+        GET /api/vendors/
     """
     permission_classes = [IsAuthenticated]
 
@@ -29,8 +31,10 @@ class VendorListAPIView(generics.ListAPIView):
 
 class VendorStoresAPIView(generics.ListAPIView):
     """
-    Buyers + vendors can retrieve stores for a vendor.
-    GET /api/vendors/<vendor_id>/stores/
+    List stores for a specific vendor.
+
+    Endpoint:
+        GET /api/vendors/<vendor_id>/stores/
     """
     permission_classes = [IsAuthenticated]
     serializer_class = StoreSerializer
@@ -42,10 +46,11 @@ class VendorStoresAPIView(generics.ListAPIView):
 
 class StoreListCreateAPIView(generics.ListCreateAPIView):
     """
-    - Buyers + vendors can list all stores
-    - Vendors can create a store (authentication required)
-    GET /api/stores/
-    POST /api/stores/
+    List all stores or create a new store for the authenticated vendor.
+
+    Endpoints:
+        GET /api/stores/
+        POST /api/stores/
     """
     serializer_class = StoreSerializer
 
@@ -63,10 +68,11 @@ class StoreListCreateAPIView(generics.ListCreateAPIView):
 
 class StoreProductsAPIView(generics.ListCreateAPIView):
     """
-    Buyers + vendors can list products for a store.
-    Vendors can add products ONLY to their own store.
-    GET /api/stores/<store_id>/products/
-    POST /api/stores/<store_id>/products/
+    List store products or create a product in a vendor-owned store.
+
+    Endpoints:
+        GET /api/stores/<store_id>/products/
+        POST /api/stores/<store_id>/products/
     """
     serializer_class = ProductSerializer
 
@@ -82,7 +88,7 @@ class StoreProductsAPIView(generics.ListCreateAPIView):
         ).order_by("-created_at")
 
     def create(self, request, *args, **kwargs):
-        # Force store_id from URL into serializer input
+        """Create a product using the store ID from the URL."""
         data = request.data.copy()
         data["store_id"] = kwargs["store_id"]
 
@@ -97,8 +103,10 @@ class StoreProductsAPIView(generics.ListCreateAPIView):
 
 class ProductReviewsAPIView(generics.ListAPIView):
     """
-    Vendors can retrieve reviews for products in their OWN stores.
-    GET /api/products/<product_id>/reviews/
+    List reviews for a product in a vendor-owned store.
+
+    Endpoint:
+        GET /api/products/<product_id>/reviews/
     """
     permission_classes = [IsAuthenticated, IsVendor, IsProductStoreOwner]
     serializer_class = ReviewSerializer
