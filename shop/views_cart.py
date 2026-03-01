@@ -68,6 +68,7 @@ def _cart_items(cart: dict):
 
 @buyer_required
 def cart_detail(request):
+    """Display the current user's shopping cart and its items."""
     cart = _get_cart(request.session)
     items, total = _cart_items(cart)
 
@@ -80,6 +81,7 @@ def cart_detail(request):
 
 @buyer_required
 def cart_add(request, product_id: int):
+    """Add a product to the shopping cart or increase its quantity."""
     product = get_object_or_404(Product, id=product_id, is_active=True)
 
     cart = _get_cart(request.session)
@@ -95,6 +97,7 @@ def cart_add(request, product_id: int):
 
 @buyer_required
 def cart_remove(request, product_id: int):
+    """Remove a product from the shopping cart."""
     cart = _get_cart(request.session)
     key = str(product_id)
 
@@ -195,6 +198,7 @@ def checkout(request):
 
 @login_required
 def checkout_success(request, order_id: int):
+    """Display the checkout success page for the user's completed order."""
     # buyer can only view their own order
     order = get_object_or_404(Order, id=order_id, buyer=request.user)
     order_items = OrderItem.objects.filter(
